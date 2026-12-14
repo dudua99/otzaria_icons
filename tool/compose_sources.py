@@ -1902,19 +1902,18 @@ def _navigation_search_f():
 
 @recipe("otzaria_icon_2_page_24_regular")
 def _navigation_book_r():
-    # Reuse the set's flat two-page drawing. Leave room for inverted()'s
-    # outward 0.55-unit edge so both weights stay within a 20-unit optical box.
-    return (glyph("book_open_medium_24_regular")
-            .scale(18.9 / 19.5, about=(12, 12))), [], False
+    # The Otzaria logo's book (two upright pages, the cover behind them and the
+    # notch of its spine at the bottom), redrawn on whole pixels at the set's
+    # 1.5 stroke. The drawing lives in the reference template.
+    return part("../reference/study_book_template", 0), [], False
 
 
 @recipe("otzaria_icon_2_page_24_filled")
 def _navigation_book_f():
-    solid, cuts = inverted("otzaria_icon_2_page_24_regular")
-    return solid, cuts, False
-
-
-DEPENDS["otzaria_icon_2_page_24_filled"] = "otzaria_icon_2_page_24_regular"
+    # Not inverted(): turning the cover's lines inside out leaves hairlines.
+    # As in the logo, the pages are solid, split at the spine, and the cover
+    # keeps its 1.5 line.
+    return part("../reference/study_book_filled_template", 0), [], False
 
 
 # --------------------------------------------------------------------------
